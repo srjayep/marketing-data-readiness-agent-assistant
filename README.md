@@ -1,6 +1,23 @@
 # Marketing Data Readiness Agent v1.0
 
-A local synthetic Customer 360 retention workflow based on the AI stack in CareOps Compass and Busbar Fit MCP. The implementation uses Python, FastAPI, LangGraph, SQLite checkpoints, MCP, and the OpenAI Responses API. The planner defaults to `gpt-4.1` and the intake extractor defaults to `gpt-4.1-nano`.
+**Can a marketing team trust its Customer 360 data enough to launch a retention campaign?**
+
+A business unit wants to send a 30-day retention email to customers at risk of leaving. It plans to use web activity, support tickets, call themes, and survey responses. Before the team can build an audience, the Data Center of Excellence (DCOE) needs evidence that those records match customers reliably, that the data is fresh, and that the audience can be filtered by email consent.
+
+The agent turns the request into a saved readiness case. It shows the checks, the evidence behind them, and who should investigate a gap. A data owner reviews the case before the agent can run the campaign simulation. The entire use case uses synthetic records and modeled outcomes.
+
+## The retention use case, end to end
+
+| Step | What happens | What the team gets |
+|---|---|---|
+| **1. Submit the request** | The BU enters a note such as “Assess whether we can launch a 30-day retention campaign using web activity, support tickets, and call themes.” With OpenAI enabled, a small model proposes the business unit, objective, and timing from the note. | A saved case with proposed intake fields and the required data attributes. |
+| **2. Identify governed data** | The agent retrieves a synthetic Collibra glossary, ownership and lineage metadata, and an AI inventory entry for the agent and scoring model. SQLite joins seeded web events, Zendesk-style tickets, CallMiner-style themes, and survey responses into 400 Customer 360 profiles. | Shared definitions, source-to-campaign lineage, and evidence tied to the dataset. |
+| **3. Check launch readiness** | Great Expectations checks whether the email consent field is populated. Deterministic rules evaluate support ID match rate, consent field completeness, call-theme coverage, and freshness. Presence of a consent value is checked here. Affirmative consent is required later for activation eligibility. | A decision brief and source-stamped results with observed values, thresholds, and owners. |
+| **4. Review the evidence** | In the blocked case, **91%** of support records match a customer ID against a **95%** minimum. The brief routes that issue to IT ingestion. In the missing-evidence case, the freshness check has no observation. Both cases reject approval. The ready case has a **98%** match rate and **9-hour** freshness against a **24-hour** maximum. | Either a clear reason to hold or a passing case a human can approve for simulation. |
+| **5. Simulate campaign activation** | After a named demo reviewer approves, a fixed churn-risk score and affirmative email consent select **114** profiles. The simulator assigns **57** to treatment and **57** to holdout. Treated profiles receive a simulated billing-help or product-guide variant based on their call theme. | The eligible audience size, experiment allocation, and personalized asset counts. |
+| **6. Measure and review** | The seeded simulation models **49.1%** retention in treatment and **40.4%** in holdout, a difference of **8.77 percentage points**. The results include synthetic NPS, campaign cost, incremental value, and modeled ROI. The API and MCP can answer questions about the saved case and its evidence. | A summary the BU can use to discuss the demo outcome and decide what evidence a real pilot would need. |
+
+The planner can choose whether to retrieve governance metadata or quality evidence first. Code evaluates the checks and enforces the approval gate. LangGraph and SQLite save case state, so the CLI, API, and MCP can open the same case.
 
 ## Run
 
@@ -8,14 +25,20 @@ A local synthetic Customer 360 retention workflow based on the AI stack in CareO
 python -m venv .venv
 . .venv/bin/activate
 pip install -e .
-marketing-agent start --case-id ready-demo
+marketing-agent start --case-id ready-demo --note "Assess a 30-day retention campaign for the pilot BU"
 marketing-agent approve --case-id ready-demo --reviewer "Demo data owner"
 marketing-agent start --case-id blocked-demo --scenario blocked
 marketing-agent start --case-id missing-demo --scenario missing
 uvicorn interfaces:create_app --factory --host 127.0.0.1 --port 3000
 ```
 
+Use a fresh case ID when repeating the walkthrough. After starting a case, use `marketing-agent show --case-id ready-demo` to review its latest state. To verify the approval gate, try `marketing-agent approve --case-id blocked-demo --reviewer "Demo data owner"` and expect a rejection.
+
 Open local route `/docs` for interactive API calls. Run `marketing-mcp` as an MCP stdio server and point both transports at the same absolute `MARKETING_DB` to share case state. The optional `OPENAI_API_KEY` enables model planning, intake extraction, brief drafting, and grounded case Q&A. Override models with `MARKETING_PLANNER_MODEL` and `MARKETING_EXTRACTOR_MODEL`. Credential-free mode uses a fixed tool order and template briefs. An interrupted model step can be retried with `marketing-agent resume --case-id ID`.
+
+## Agent stack
+
+The project follows the two-model pattern used in CareOps Compass and Busbar Fit MCP. It uses Python, FastAPI, LangGraph, SQLite checkpoints, MCP, and the OpenAI Responses API. The planner defaults to `gpt-4.1` and the intake extractor defaults to `gpt-4.1-nano`. The walkthrough runs without credentials using deterministic orchestration and template briefs.
 
 ## Coverage by stage
 
@@ -40,7 +63,7 @@ Open local route `/docs` for interactive API calls. Run `marketing-mcp` as an MC
 | Measure | Attribution and ROI | Incremental holdout comparison with explicit cost and value assumptions |
 | Measure | Analytics assistant | MCP and API Q&A over cited case evidence, as a Genie or Dataiku LLM Mesh stand-in |
 
-The capability map uses representative products and uses synthetic stand-ins for proprietary services. The open-source libraries are used directly.
+Proprietary platforms in the map are represented by synthetic fixtures, metadata, or simulated behavior. The demo uses the open-source libraries directly.
 
 ## Decisions and limits
 
