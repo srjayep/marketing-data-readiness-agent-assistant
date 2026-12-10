@@ -1,12 +1,22 @@
 # Marketing Data Readiness Agent v1.0
 
-**Can a marketing team trust its Customer 360 data enough to launch a retention campaign?**
+**Can a manufacturer trust its customer data enough to launch an aftermarket service or replacement-parts campaign?**
 
-A business unit wants to send a 30-day retention email to customers at risk of leaving. It plans to use web activity, support tickets, call themes, and survey responses. Before the team can build an audience, the Data Center of Excellence (DCOE) needs evidence that those records match customers reliably, that the data is fresh, and that the audience can be filtered by email consent.
+A manufacturer wants to reach customers that have an active installation, a recent support issue, and permission to receive a service email. Before building the audience, the Data Center of Excellence (DCOE) needs to know whether portal activity, installed-product records, support history, and consent link to the right account and contact. A complete support record is useful only if it belongs to the customer the team plans to contact.
 
-The agent turns the request into a saved readiness case. It shows the checks, the evidence behind them, and who should investigate a gap. A data owner reviews the case before the agent can run the campaign simulation. The entire use case uses synthetic records and modeled outcomes.
+## Industry reference — Siemens
 
-## The retention use case, end to end
+Siemens uses **SiePortal** to connect product discovery, configuration, purchasing, repeat orders, and support. The platform brings together catalog, inventory, pricing, and account data through MuleSoft. Salesforce Data 360 provides access to order history, installed products, and service contracts held in Snowflake and the Siemens Data Cloud. That context helps the portal show the right products, pricing, and account details during a customer's purchase. [SiePortal case study](https://www.salesforce.com/customer-stories/siemens/agentic-b2b-orders/)
+
+Siemens also uses AI to follow up on signals such as software downloads. One agent handles outreach, and another gathers qualification details. Predefined rules determine which leads go to a seller with a summary. Salesforce reports that the workflow covers approximately 2,500 in-scope leads per month across 132 countries and reduced initial response times from days to minutes. [Siemens lead qualification case study](https://www.salesforce.com/customer-stories/siemens/agentic-sales-leads/)
+
+## Proposed aftermarket campaign
+
+For an aftermarket pilot, the readiness agent would use **Collibra** to find the definitions, owners, and lineage for accounts, contacts, installed assets, and consent. It would read asset-to-account and contact-to-account match rates, source freshness, and field coverage from **Databricks**. The data owner would see which rule passed, what evidence is missing, and who owns the fix before the campaign proceeds. After approval, the BU could compare **service bookings or repeat parts orders** between the treatment and holdout groups.
+
+## Run the v1 simulation end to end
+
+The runnable v1 models the same readiness and approval sequence using a **synthetic retention campaign**. Its fixtures cover web events, support tickets, call themes, and survey responses. Installed-product and parts-order records are inputs for the proposed aftermarket pilot. The walkthrough below reports the demo's simulated retention results.
 
 | Step | What happens | What the team gets |
 |---|---|---|
@@ -19,7 +29,7 @@ The agent turns the request into a saved readiness case. It shows the checks, th
 
 The planner can choose whether to retrieve governance metadata or quality evidence first. Code evaluates the checks and enforces the approval gate. LangGraph and SQLite save case state, so the CLI, API, and MCP can open the same case.
 
-## Run
+## Local setup
 
 ```sh
 python -m venv .venv
