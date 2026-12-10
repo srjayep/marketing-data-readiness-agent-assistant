@@ -26,3 +26,10 @@ node_modules
 
 # Users Environment Variables
 .lock-wscript
+
+# Marketing agent local files
+__pycache__/
+*.egg-info/
+.venv/
+*.sqlite*
+.pytest_cache/

@@ -1,0 +1,16 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "marketing-readiness-agent"
+version = "1.0.0"
+requires-python = ">=3.11"
+dependencies = ["fastapi>=0.115,<1", "uvicorn>=0.34,<1", "mcp>=1.12,<2", "langgraph>=1,<2", "langgraph-checkpoint-sqlite>=3,<4", "great-expectations>=1.5,<2", "pandas>=2.2,<3"]
+
+[project.scripts]
+marketing-agent = "agent:main"
+marketing-mcp = "interfaces:mcp_main"
+
+[tool.setuptools]
+py-modules = ["agent", "interfaces"]
