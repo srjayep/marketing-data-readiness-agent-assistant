@@ -16,7 +16,9 @@ For an aftermarket pilot, the readiness agent would use **Collibra** to find the
 
 ## Bluestem Brands retail CDP reference
 
-Bluestem Brands provides a retail example for applying the same readiness workflow to **repeat-purchase or win-back marketing**. The proposed use case asks whether a retail brand can identify customers who have stopped ordering, confirm email eligibility, and measure whether outreach leads to incremental repeat orders. Bluestem is the industry reference. The data model and technology choices below are illustrative, and Bluestem's deployed CDP and vendor stack are unverified. [Bluestem Brands company profile](https://www.linkedin.com/company/bluestem-brands)
+Tealium's Fingerhut case study describes how the retailer used first-party data and Tealium's CDP to personalize interactions in real time and test new campaigns. Tealium reports a 9% increase in rebuyer response rate. [Fingerhut Thrives in a Disruptive Industry — Tealium](https://tealium.com/resource/case-study/fingerhut-thrives-in-a-disruptive-industry/)
+
+The proposed demo use case asks whether a retail brand can identify customers who have stopped ordering, confirm email eligibility, and measure whether outreach leads to incremental repeat orders. The data model and wider technology stack below are illustrative.
 
 | CDP capability | Illustrative data | Reference stack and readiness check |
 |---|---|---|
