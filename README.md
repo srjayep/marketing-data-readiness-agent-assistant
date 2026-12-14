@@ -14,6 +14,20 @@ Siemens also uses AI to follow up on signals such as software downloads. One age
 
 For an aftermarket pilot, the readiness agent would use **Collibra** to find the definitions, owners, and lineage for accounts, contacts, installed assets, and consent. It would read asset-to-account and contact-to-account match rates, source freshness, and field coverage from **Databricks**. The data owner would see which rule passed, what evidence is missing, and who owns the fix before the campaign proceeds. After approval, the BU could compare **service bookings or repeat parts orders** between the treatment and holdout groups.
 
+## Bluestem Brands retail CDP reference
+
+Bluestem Brands provides a retail example for applying the same readiness workflow to **repeat-purchase or win-back marketing**. The proposed use case asks whether a retail brand can identify customers who have stopped ordering, confirm email eligibility, and measure whether outreach leads to incremental repeat orders. Bluestem is the industry reference. The data model and technology choices below are illustrative, and Bluestem's deployed CDP and vendor stack are unverified. [Bluestem Brands company profile](https://www.linkedin.com/company/bluestem-brands)
+
+| CDP capability | Illustrative data | Reference stack and readiness check |
+|---|---|---|
+| Event collection | Storefront views and cart activity with brand, event time, and anonymous or signed-in ID | **Tealium EventStream** or a synthetic event feed. Check timestamp coverage and match rates from signed-in events to customer profiles. |
+| Data integration | Commerce orders, returns, support cases, and a brand-scoped customer key | **Databricks** as a reference platform and **SQLite** in the demo. Check source freshness, unique order IDs and return linkage. |
+| Identity and segmentation | Customer profile, last completed order, and brand-scoped identity mappings | **Tealium AudienceStream** as a reference CDP. Build a lapsed-customer segment after reviewing match rates and duplicate profiles. |
+| Governance and quality | Dataset owners, source lineage, consent timestamps, and suppression status | **Collibra** for reference governance and **Great Expectations** for a runnable quality check. Require an approved definition of a completed order and an affirmative consent check for the brand and channel. |
+| Campaign activation and measurement | Eligible audience, assignment to treatment or holdout, repeat orders, returns, and margin | **Adobe Journey Optimizer** as a reference activation platform. Compare repeat purchase rates and net margin after returns between groups using a fixed measurement window. |
+
+The agent would use these inputs to prepare an approval brief that identifies gaps and who owns them. The runnable v1 uses synthetic retention fixtures. Brand-scoped order and return data are proposed extensions for the retail use case.
+
 ## Run the v1 simulation end to end
 
 The runnable v1 models the same readiness and approval sequence using a **synthetic retention campaign**. Its fixtures cover web events, support tickets, call themes, and survey responses. Installed-product and parts-order records are inputs for the proposed aftermarket pilot. The walkthrough below reports the demo's simulated retention results.
