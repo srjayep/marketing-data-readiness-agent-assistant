@@ -2,7 +2,7 @@
 
 **Can a manufacturer trust its customer data enough to launch an aftermarket service or replacement-parts campaign?**
 
-A manufacturer wants to reach customers that have an active installation, a recent support issue, and permission to receive a service email. Before building the audience, the Data Center of Excellence (DCOE) needs to know whether portal activity, installed-product records, support history, and consent link to the right account and contact. A complete support record is useful only if it belongs to the customer the team plans to contact.
+A manufacturer wants to reach customers that have an active installation, a recent support issue, and permission to receive a service email. Before building the audience, the marketing team needs to know whether portal activity, installed-product records, support history, and consent link to the right account and contact. A complete support record is useful only if it belongs to the customer the team plans to contact.
 
 ## Industry reference — Siemens
 
